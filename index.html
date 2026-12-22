@@ -1,0 +1,762 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ТОРТУГА — Пиратская лавка напитков</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black: #11100d;
+  --wood: #241910;
+  --gold: #c69b55;
+  --gold-light: #e6c27e;
+  --cream: #e9dfc9;
+  --muted: #a89c87;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--black);
+  color: var(--cream);
+  font-family: 'Manrope', sans-serif;
+}
+
+/* ФОН */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 70% 20%, rgba(128,85,36,.18), transparent 50%),
+    linear-gradient(120deg, #100e0b, #21170f 55%, #100e0b);
+}
+
+.container {
+  width: min(1200px, 88%);
+  margin: auto;
+}
+
+/* ШАПКА */
+
+header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  border-bottom: 1px solid rgba(198,155,85,.3);
+  background: rgba(15,13,10,.78);
+  backdrop-filter: blur(12px);
+}
+
+.header-inner {
+  width: min(1350px, 90%);
+  height: 95px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 39px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  color: var(--gold-light);
+  text-decoration: none;
+}
+
+.logo small {
+  display: block;
+  font-family: 'Manrope', sans-serif;
+  font-size: 8px;
+  letter-spacing: 5px;
+  text-align: center;
+  color: var(--cream);
+  margin-top: -5px;
+}
+
+nav {
+  display: flex;
+  gap: 35px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #d4c6aa;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: var(--gold-light);
+}
+
+.header-button {
+  border: 1px solid var(--gold);
+  padding: 13px 22px;
+  color: var(--gold-light);
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: .3s;
+}
+
+.header-button:hover {
+  background: var(--gold);
+  color: #15110b;
+}
+
+/* ГЛАВНЫЙ ЭКРАН */
+
+.hero {
+  min-height: 780px;
+  height: 100vh;
+  max-height: 950px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(10,9,7,.96) 0%, rgba(10,9,7,.75) 48%, rgba(10,9,7,.18) 100%),
+    url("https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=2000&q=85") center/cover;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(0deg, var(--black), transparent 25%, transparent 85%, rgba(0,0,0,.4));
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: min(1200px, 88%);
+  margin: auto;
+  padding-top: 80px;
+}
+
+.overline {
+  color: var(--gold-light);
+  font-size: 11px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+}
+
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(75px, 10vw, 145px);
+  font-weight: 600;
+  line-height: .83;
+  text-transform: uppercase;
+  letter-spacing: -3px;
+}
+
+h1 span {
+  display: block;
+  color: var(--gold-light);
+  font-style: italic;
+}
+
+.hero-text {
+  max-width: 470px;
+  margin-top: 35px;
+  color: #c1b49c;
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 18px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+
+.gold-button {
+  display: inline-block;
+  background: var(--gold);
+  color: #171109;
+  padding: 17px 30px;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: .3s;
+}
+
+.gold-button:hover {
+  background: var(--gold-light);
+  transform: translateY(-3px);
+}
+
+.outline-button {
+  display: inline-block;
+  border: 1px solid rgba(230,194,126,.65);
+  color: var(--gold-light);
+  padding: 17px 30px;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ДЕКОРАТИВНАЯ ПОЛОСА */
+
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: .6;
+}
+
+/* О МАГАЗИНЕ */
+
+.intro {
+  padding: 110px 0;
+  text-align: center;
+  background: linear-gradient(180deg, #11100d, #1d1710);
+}
+
+.section-label {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(45px, 6vw, 75px);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.intro p {
+  max-width: 650px;
+  margin: 25px auto 0;
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+/* КАТАЛОГ */
+
+.catalog {
+  padding: 100px 0 120px;
+  background: #17130e;
+}
+
+.catalog-heading {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.product {
+  background: #211a12;
+  border: 1px solid rgba(198,155,85,.22);
+  transition: .35s;
+  overflow: hidden;
+}
+
+.product:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold);
+}
+
+.product-image {
+  height: 250px;
+  overflow: hidden;
+  background: #302316;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .5s;
+}
+
+.product:hover img {
+  transform: scale(1.06);
+}
+
+.product-info {
+  padding: 25px;
+}
+
+.product-type {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.product h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  margin: 10px 0;
+}
+
+.product p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+  min-height: 42px;
+}
+
+.product-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 22px;
+  padding-top: 17px;
+  border-top: 1px solid rgba(198,155,85,.2);
+}
+
+.price {
+  color: var(--gold-light);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.volume {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+/* АТМОСФЕРА */
+
+.banner {
+  padding: 110px 0;
+  text-align: center;
+  background:
+    linear-gradient(rgba(12,10,7,.84), rgba(12,10,7,.91)),
+    url("https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=1800&q=85") center/cover;
+  border-top: 1px solid rgba(198,155,85,.3);
+  border-bottom: 1px solid rgba(198,155,85,.3);
+}
+
+.banner h2 {
+  color: var(--gold-light);
+}
+
+.banner p {
+  margin: 25px auto 35px;
+  color: #c4b79e;
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 550px;
+}
+
+/* КОНТАКТЫ */
+
+.contacts {
+  padding: 100px 0;
+  text-align: center;
+  background: #11100d;
+}
+
+.contact-details {
+  margin-top: 35px;
+  color: var(--muted);
+  line-height: 2.2;
+  font-size: 14px;
+}
+
+.contact-details strong {
+  color: var(--gold-light);
+}
+
+/* ФУТЕР */
+
+footer {
+  padding: 35px 5%;
+  border-top: 1px solid rgba(198,155,85,.25);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #817766;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+footer a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+
+@media(max-width: 850px) {
+  nav {
+    display: none;
+  }
+
+  .header-inner {
+    height: 80px;
+  }
+
+  .logo {
+    font-size: 30px;
+  }
+
+  .hero {
+    min-height: 700px;
+    background-position: 60% center;
+  }
+
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 560px) {
+  .container {
+    width: 90%;
+  }
+
+  .header-button {
+    padding: 11px 12px;
+    font-size: 8px;
+  }
+
+  .hero {
+    min-height: 700px;
+  }
+
+  .hero-content {
+    width: 90%;
+  }
+
+  h1 {
+    font-size: 76px;
+  }
+
+  .hero-text {
+    font-size: 13px;
+  }
+
+  .products {
+    grid-template-columns: 1fr;
+  }
+
+  .product-image {
+    height: 230px;
+  }
+
+  footer {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+}
+
+.bar{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:25px}
+button,select{font:600 12px 'Manrope',sans-serif;letter-spacing:1px;padding:11px 16px;border:1px solid var(--gold);background:var(--black);color:var(--gold-light);cursor:pointer}
+button:hover,button.on,#open{background:var(--gold);color:#15110b}
+.note{text-align:center;color:var(--muted);font-size:13px;margin-bottom:30px}.product button{margin-top:18px;width:100%}.product .only{margin-top:18px;min-height:0}
+#open{position:fixed;right:18px;bottom:18px;z-index:30}
+#cart{position:fixed;right:18px;bottom:72px;z-index:30;width:min(440px,calc(100vw - 36px));max-height:80vh;overflow:auto;background:#211a12;border:1px solid var(--gold);padding:20px;font-size:13px;line-height:2}
+#cart[hidden]{display:none}#cart button{padding:6px 12px}#cart h3{margin:12px 0}
+.contact-details a{color:var(--gold)}
+.hero{background:linear-gradient(90deg,rgba(10,9,7,.92) 0%,rgba(10,9,7,.72) 50%,rgba(10,9,7,.5) 100%),url("foto/more.jpg") center/cover,linear-gradient(165deg,#0b1a20 0%,#12282b 40%,#2b1d11 75%,#11100d 100%)}
+.product .product-image{height:320px}.product .product-image img{object-fit:contain}
+.product.out{opacity:.5}.product.out .product-image{filter:grayscale(1)}
+.seg{display:grid;gap:8px;margin:8px 0 14px}.seg.two{grid-template-columns:1fr 1fr}.seg label{position:relative;display:block}
+.seg input{position:absolute;opacity:0;inset:0}.seg span{display:block;height:100%;padding:10px 8px;border:1px solid var(--gold);text-align:center;cursor:pointer;color:var(--gold-light);font:600 12px/1.4 'Manrope',sans-serif;letter-spacing:1px;transition:.2s}
+.seg small{display:block;margin-top:3px;font-weight:400;letter-spacing:0;color:var(--muted)}.seg input:checked+span{background:var(--gold);color:#15110b}.seg input:checked+span small{color:#3b2a12}.seg input:focus-visible+span{outline:2px solid var(--gold-light);outline-offset:2px}
+.ck-title{margin-top:16px;color:var(--gold);font-size:10px;letter-spacing:3px;text-transform:uppercase}
+#order input[type=text],#order input[type=tel]{display:block;width:100%;margin:6px 0;padding:11px;background:var(--black);border:1px solid rgba(198,155,85,.5);color:var(--cream);font:14px 'Manrope',sans-serif}
+#order input::placeholder{color:var(--muted)}#order .pick{padding:10px;border:1px dashed var(--gold);color:var(--cream);line-height:1.6}
+#order .hint{color:var(--muted);font-size:11px;line-height:1.6;margin-top:8px}#order .submit{width:100%;margin-top:12px;padding:14px;background:var(--gold);color:#15110b;font-weight:800}#order [hidden]{display:none}
+#sums p{line-height:1.7}#sums .note{color:var(--muted);font-size:11px}#sums h3{margin:8px 0 0;color:var(--gold-light)}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">
+      ТОРТУГА
+      <small>ПИРАТСКАЯ ЛАВКА</small>
+    </a>
+
+    <nav>
+      <a href="#about">О нас</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+
+    <a href="#contacts" class="header-button">Найти нас</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="overline">Добро пожаловать на борт</div>
+
+    <h1>
+      <span>Тортуга</span>
+    </h1>
+
+    <p class="hero-text">
+      Здесь начинается настоящее приключение.
+      Атмосфера старой пиратской таверны,
+      богатый выбор разливных напитков
+      и характер, который невозможно спутать.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#catalog" class="gold-button">Наш ассортимент</a>
+      <a href="#about" class="outline-button">О Тортуге</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="intro" id="about">
+  <div class="container">
+    <div class="section-label">Легенда Тортуги</div>
+    <h2>Не просто магазин.<br>Целая история.</h2>
+
+    <p>
+      Тортуга — место для тех, кто ценит атмосферу,
+      хороший выбор и настоящее качество.
+      Мы собрали ассортимент разливных напитков,
+      чтобы каждый мог найти что-то по своему вкусу.
+    </p>
+  </div>
+</section>
+
+<section class="catalog" id="catalog">
+  <div class="container">
+    <div class="catalog-heading">
+      <div class="section-label">Сокровища нашего трюма</div>
+      <h2>Ассортимент</h2>
+    </div>
+
+    <div class="bar" id="cats"></div>
+    <div class="bar"><select id="abv"><option value="">Все товары</option><option value="0">Безалкогольные напитки</option><option value="4">Пиво до 4% включительно</option><option value="5">Пиво выше 4%</option></select></div>
+    <p class="note">Пиво продаётся только в магазине лицам старше 18 лет. Дистанционно не продаётся и не доставляется.</p>
+    <div class="products" id="list"></div>
+    <div class="bar" style="margin-top:35px"><button id="more"></button></div>
+  </div>
+</section>
+
+<section class="banner">
+  <div class="container">
+    <div class="section-label">Курс держим на качество</div>
+    <h2>Тортуга ждёт тебя</h2>
+    <p>
+      Загляни к нам, познакомься с ассортиментом
+      и найди свой любимый вкус.
+    </p>
+    <a href="https://yandex.ru/maps/-/CXhY70ZP" target="_blank" rel="noopener" class="gold-button">Как нас найти</a>
+  </div>
+</section>
+
+<section class="contacts" id="contacts">
+  <div class="container">
+    <div class="section-label">Наш порт</div>
+    <h2>Контакты</h2>
+
+    <div class="contact-details">
+      <p><strong>Адрес:</strong> Липецкая область, п. Лев Толстой, ул. Пушкина, д. 14</p>
+      <p><strong>Телефон:</strong> </p>
+      <p><strong>ВК:</strong> <a href="https://vk.ru/tortugalt48">vk.ru/tortugalt48</a></p>
+      <p><strong>Почта:</strong> <a href="mailto:tortugalt48@outlook.com">tortugalt48@outlook.com</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© ТОРТУГА — ПИРАТСКАЯ ЛАВКА</span>
+  <span>СВОЯ АТМОСФЕРА. СВОИ ПРАВИЛА.</span>
+</footer>
+
+<button id="open">Корзина (0)</button>
+<aside id="cart" hidden><div id="items"></div><div id="sums"></div>
+<form id="order" novalidate>
+<div class="ck-title">Получение</div>
+<div class="seg two"><label><input type="radio" name="method" value="pickup" checked><span>Самовывоз</span></label><label><input type="radio" name="method" value="delivery"><span>Доставка</span></label></div>
+<div id="pickBox" class="pick">Самовывоз из магазина «Тортуга»:<br>п. Лев Толстой, ул. Пушкина, д. 14</div>
+<div id="zoneBox" hidden>
+<div class="seg"><label><input type="radio" name="zone" value="town" checked><span>В пределах п. Лев Толстой<small>150 ₽, при заказе от 1000 ₽ бесплатно</small></span></label>
+<label><input type="radio" name="zone" value="district"><span>Населённые пункты Лев-Толстовского района<small>450 ₽, при заказе от 1750 ₽ бесплатно</small></span></label></div>
+<input type="text" id="addr" placeholder="Адрес доставки: населённый пункт, улица, дом" autocomplete="street-address"></div>
+<div class="ck-title">Оплата</div>
+<div class="seg two"><label><input type="radio" name="pay" value="Наличными" checked><span>Наличными</span></label><label><input type="radio" name="pay" value="Картой"><span>Картой</span></label></div>
+<div class="ck-title">Контакты</div>
+<input type="text" id="cname" placeholder="Ваше имя" autocomplete="name"><input type="tel" id="cphone" placeholder="Телефон" autocomplete="tel">
+<p class="hint" id="err" style="color:#e6a07e" hidden></p>
+<button class="submit">Оформить заказ</button>
+</form></aside>
+<script>
+const P=[],put=(c,name,opts,o={})=>P.push({c,name,opts,info:"",abv:0,st:1,store:0,id:P.length,...o});
+const B=(name,info,abv,p1,p2,st=1)=>put("Пиво",name,[["1 л",p1],["1,5 л",p2]],{info,abv,st});
+B("Воронежское","светлое фильтрованное, плотность 11%",4,155,225);
+B("Фирменное","светлое нефильтрованное, 12%",4.5,165,240);
+B("Петровское Раздолье","светлое фильтрованное, 12%",4.5,165,240);
+B("Петровское Раздолье нефильтрованное","светлое, 12%",4.5,165,240);
+B("Land Bier","пшеничное нефильтрованное непастеризованное, 12%",3.5,160,233);
+B("Липецкая традиция","пшеничное нефильтрованное непастеризованное, 11%",3,155,225);
+B("Моравское","светлое нефильтрованное, 12%",4.5,175,255);
+B("Чешское","светлое фильтрованное, 12%",4.5,175,255,0);
+B("Барное","светлое фильтрованное, 12%",4.5,165,240);
+B("Венское","светлое фильтрованное, 12%",4.5,165,240);
+B("Австрийское","светлое фильтрованное, плотность 12%",4.5,165,240);
+B("Ячменный рецепт","светлое фильтрованное, 10%",4,170,248);
+B("Schwarzbier","тёмное фильтрованное непастеризованное неосветлённое, плотность 13%",4.7,165,240,0);
+B("Хелль","светлое фильтрованное, 12%",4.5,175,255,0);
+B("Танковое","светлое нефильтрованное, 13%",4.7,175,255,0);
+put("Пиво","Балтика 1 Лёгкий лагер",[["0,33 л",95]],{info:"в банке",abv:4.5});
+put("Пиво","«Tony's Garret» Hard Lemon",[["0,4 л",128]],{info:"в стеклянной бутылке",abv:4.6});
+const g=(c,list,st=1,o={})=>list.split(";").forEach(x=>{const a=x.split("|");put(c,a[0],[[a[1],+a[2]]],{st,...o})});
+g("Лимонады AquaAlania","AquaAlania Груша|1 шт.|100;AquaAlania Апельсин|1 шт.|100;AquaAlania Тархун|1 шт.|100",1,{info:"бутылка 0,5 л"});
+g("Лимонады AquaAlania","AquaAlania Классический|1 шт.|100;AquaAlania Гранат|1 шт.|100;AquaAlania Фейхоа|1 шт.|100",0,{info:"бутылка 0,5 л"});
+g("Энергетики","Lit Energy: турбо|0,45 л|115;Lit Energy: манго-кокос|0,45 л|115;Lit Energy: без сахара, оригинал|0,45 л|115;Flash: маршмеллоу|0,45 л|100;Flash: черничный пончик|0,45 л|100;Flash: оригинальный|0,45 л|100",1,{store:1});
+g("Безалкогольные напитки","Coca-Cola белорусская, ж/б|0,33 л|85;Добрый апельсин, ж/б|0,33 л|70");
+g("Рыба","Вобла с икрой|100 г|125;Лещ|100 г|75;Щука|100 г|105;Щука-травянка|100 г|130;Карп|100 г|120;Мойва|100 г|156;Камбала сушёная|100 г|160;Летунец с перцем|100 г|156");
+g("Рыба","Минтай, спинка янтарная|100 г|180;Минтай с перцем|100 г|170;Корюшка|95 г|148;Корюшка|100 г|156;Вобла спинки|100 г|156;Камбала|100 г|140;Жёлтый полосатик|100 г|180;Тюлька вяленая|100 г|39",0);
+g("Сыр","Покровская коса|100 г|130;Сыр укроп-чеснок|100 г|117;Жареный сыр: классика|100 г|115;Жареный сыр: чеснок|100 г|115");
+g("Сыр","«Балыковый» копчёный, нарезка|70 г|140;«Балыковый» копчёный, упаковка|60 г|140;Балыковый копчёный|100 г|130;Сыр-спагетти|100 г|125;Сыр-спагетти, ассорти|100 г|145;Жареный сыр со вкусом бекона|100 г|115",0);
+g("Ушки","Ухо свиное целое, классическое|200 г|260;"+["хрен","паприка","аджика","горчица","чеснок"].map(n=>`Ушки премиум: ${n}|1 шт.|100`).join(";"));
+g("Ушки","Ухо свиное целое с перцем|200 г|260;Уши свиные: классические|1 шт.|100",0);
+g("Арахис","Семечки «Золотая семечка» с морской солью|50 г|45;"+["бекон","шашлык","васаби, сыр, бекон","4 сыра"].map(n=>`Арахис в корочке: ${n}|100 г|50`).join(";")+";Арахис со вкусом бекона|100 г|65;Арахис солёный|100 г|65");
+g("Арахис","Семечки «Золотая семечка» классические|50 г|45;Арахис в корочке: сметана и лук|100 г|50;Арахис со вкусом красной икры|100 г|65",0);
+g("Гренки и чипсы",["сыр и сёмга","холодец с хреном","томаты и зелень","с дымком"].map(n=>`Сухарики «3 корочки»: ${n}|40 г|20`).join(";")+";"+["баварские колбаски","тайский перец","ветчина с сыром","томаты и зелень","холодец с хреном","чеснок"].map(n=>`Гренки: ${n}|100 г|55`).join(";")+";"+["маринованные огурчики","белые грибы со сметаной","шкварки"].map(n=>`Чипсы пшеничные: ${n}|100 г|55`).join(";")+";"+["с солью","сметана и лук","сыр","бекон","камчатский краб"].map(n=>`«Хрустящий картофель»: ${n}|70 г|90`).join(";")+";"+["краб","паприка","зелёный лук","бекон"].map(n=>`Lay’s: ${n}|70 г|100`).join(";"));
+g("Гренки и чипсы","Гренки: утка по-пекински|100 г|55;Чипсы пшеничные: рёбра на гриле с табаско|100 г|55;Lay’s: чили и лайм|105 г|150;Lay’s: сыр|70 г|100;"+["сыр","жареная креветка","бекон","сладкий чили"].map(n=>`Луковые кольца: ${n}|45 г|50`).join(";"),0);
+g("Латяо",["в форме краба","в форме рыбки","в форме акулы","со вкусом колбасок на гриле","со вкусом креветки","со вкусом запечённых крылышек","в форме креветки с фрикадельками","палочки с ароматным вкусом","со вкусом морепродуктов","со вкусом утки по-нанкински"].map(n=>`Китайские снеки Латяо ${n}|1 шт.|35`).join(";"));
+g("Латяо","Китайские снеки Латяо морской барбекю|1 шт.|35;Китайские снеки Латяо в форме лобстера|1 шт.|35",0);
+g("Детям","Леденец «Золотой петушок»|1 шт.|30;Шоколадные монеты|1 шт.|15");
+g("Для мангала","Уголь древесный 3 кг|1 шт.|220;"+["яблоня","вишня","черешня","груша"].map(n=>`Щепа для копчения: ${n}|1 шт.|100`).join(";")+";Розжиг|0,5 л|100;Розжиг|1 л|150");
+// Фото: впишите сюда название товара и имя файла, например "Мойва":"moyva.jpg"
+const PHOTO={"AquaAlania Груша":"foto/grusha.jpg","AquaAlania Апельсин":"foto/apelsin.jpg","AquaAlania Фейхоа":"foto/feihoa.jpg"};
+// Товары, которые добавляются в корзину шагом по 100 г.
+const WEIGHT_100 = x =>
+  (x.c==="Сыр" && (x.name==="Сыр укроп-чеснок" || x.name.startsWith("Жареный сыр"))) ||
+  (x.c==="Орешки" && x.name.toLowerCase().includes("арахис")) ||
+  (x.c==="Гренки и чипсы" && x.name.startsWith("Гренки:"));
+
+const $=id=>document.getElementById(id),cart={};let cat="Все";
+const card=x=>`<article class="product${x.st?"":" out"}">${PHOTO[x.name]?`<div class="product-image"><img src="${PHOTO[x.name]}" alt="${x.name}"></div>`:""}<div class="product-info"><div class="product-type">${x.c}</div><h3>${x.name}</h3><p>${x.info}${x.abv?`. Крепость ${String(x.abv).replace(".",",")}%`:""}</p><div class="product-bottom"><span class="price">${x.opts[0][1]} ₽</span><span class="volume">${WEIGHT_100(x)?"за 100 г":x.c==="Рыба"||x.name==="Покровская коса"?`за ${x.opts[0][0]}`:`за ${x.opts[0][0]}`}${x.opts[1]?`<br>${x.opts[1][0]}: ${x.opts[1][1]} ₽`:""}</span></div>${!x.st?'<p class="only">Нет в наличии</p>':x.c==="Пиво"||x.c==="Энергетики"?'<p class="only">Только в магазине, 18+. Доставка не осуществляется</p>':x.store?'<p class="only">Только в магазине. Доставка не осуществляется</p>':`<button onclick="change(${x.id},1)">В корзину</button>`}</div></article>`;
+const LIMIT=6;let full=false;
+function show(){const v=$("abv").value;const L=P.filter(x=>(cat=="Все"||x.c==cat)&&(v===""||(v=="0"?["Лимонады AquaAlania","Безалкогольные напитки","Энергетики"].includes(x.c):v=="4"?x.abv>0&&x.abv<=4:x.abv>4)));$("more").hidden=L.length<=LIMIT;$("more").textContent=full?"Свернуть каталог":`Открыть весь каталог (${L.length})`;L.sort((a,b)=>b.st-a.st);$("list").innerHTML=(full?L:L.slice(0,LIMIT)).map(card).join("")||"В этой категории таких напитков нет"}
+["Все",...new Set(P.map(x=>x.c))].forEach(c=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>{cat=c;$("abv").value="";[...$("cats").children].forEach(e=>e.className=e==b?"on":"");show()};$("cats").append(b)});
+let lines=[],sum=0,hasW=false,fee=0,total=0,totalText="";
+const WP=x=>x.c==="Рыба"||x.name==="Покровская коса";
+const ZONES={town:{name:"в пределах п. Лев Толстой",fee:150,free:1000},district:{name:"населённые пункты Лев-Толстовского района",fee:450,free:1750}};
+const val=n=>document.querySelector(`#order input[name=${n}]:checked`).value;
+function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<1)delete cart[id];draw()}
+function draw(){lines=[];sum=0;hasW=false;$("items").innerHTML=Object.entries(cart).map(([id,n])=>{const x=P[id],[u,p]=x.opts[0];let label,mid,money,line;
+if(WEIGHT_100(x)){label=`${x.name}, ${n*100} г`;mid=" ";sum+=p*n;money=`${p*n} ₽`;line=`${x.name}, ${n*100} г = ${p*n} ₽`}
+else if(WP(x)){hasW=true;label=x.name;mid=` ${n} шт. `;money="по весу";line=`${x.name}, ${n} шт. (цена ${p} ₽ за 100 г, сумма по весу)`}
+else{label=`${x.name} (${u})`;mid=` ${n} `;sum+=p*n;money=`${p*n} ₽`;line=`${x.name}, ${u} × ${n} = ${p*n} ₽`}
+lines.push(line);return `<p>${label} <button onclick="change(${id},-1)">−</button>${mid}<button onclick="change(${id},1)">+</button> ${money}</p>`}).join("")||"<p>Корзина пока пуста.</p>";
+const weightedGrams=Object.entries(cart).reduce((a,[id,n])=>a+(WEIGHT_100(P[id])?n*100:0),0);const pieces=Object.entries(cart).reduce((a,[id,n])=>a+(!WEIGHT_100(P[id])?n:0),0);const basketLabel=[pieces?`${pieces} шт.`:"",weightedGrams?`${weightedGrams} г`:""].filter(Boolean).join(" · ");$("open").textContent=`Корзина${basketLabel?` (${basketLabel})`:" (0)"}`;totals()}
+function totals(){const del=val("method")=="delivery",z=ZONES[val("zone")];
+$("pickBox").hidden=del;$("zoneBox").hidden=!del;
+fee=del&&lines.length?(sum>=z.free?0:z.fee):0;total=sum+fee;
+let h=`<p>Товары: ${sum} ₽${hasW?" + рыба и сыр по весу":""}</p>`;
+if(del&&lines.length)h+=`<p>Доставка: ${fee?fee+" ₽":"бесплатно"}</p>`+(fee?`<p class="note">Бесплатно от ${z.free} ₽, не хватает ${z.free-sum} ₽</p>`:"");
+if(hasW)h+=`<p class="note">Цена рыбы и сыра «Покровская коса» зависит от веса: сумму назовём при сборке. В сумму для бесплатной доставки они не входят.</p>`;
+totalText=`К оплате: ${total} ₽`+(hasW?" + товары по весу":"");
+$("sums").innerHTML=h+`<h3>${totalText}</h3>`}$("open").onclick=()=>{$("cart").hidden=!$("cart").hidden};
+$("order").onchange=draw;
+$("order").onsubmit = async e => {
+  e.preventDefault();
+
+  const del = val("method") == "delivery";
+  const name = $("cname").value.trim();
+  const phone = $("cphone").value.trim();
+  const addr = $("addr").value.trim();
+  const err = $("err");
+
+  const bad = !lines.length ? "Корзина пуста"
+    : !name ? "Укажите имя"
+    : phone.replace(/\D/g, "").length < 10 ? "Укажите телефон полностью"
+    : del && !addr ? "Укажите адрес доставки" : "";
+
+  err.hidden = !bad;
+  err.textContent = bad;
+  if (bad) return;
+
+  const addrLower = addr.toLowerCase();
+  const isTown =
+    addrLower.includes("лев толстой") ||
+    addrLower.includes("лев-толстой") ||
+    addrLower.includes("п. лев") ||
+    addrLower.includes("пос. лев");
+
+  const z = ZONES[val("zone")];
+
+  const text = [
+    ...lines,
+    `Товары: ${sum} ₽${hasW ? " + товары по весу" : ""}`,
+    del ? `Доставка (${z.name}): ${fee ? fee + " ₽" : "бесплатно"}. Адрес: ${addr}` : "Самовывоз: п. Лев Толстой, ул. Пушкина, д. 14",
+    `Оплата: ${val("pay")}`,
+    totalText,
+    `Имя: ${name}`,
+    `Телефон: ${phone}`
+  ].join("\n");
+
+  const submitButton = $("order").querySelector('[type="submit"]');
+  if (submitButton) submitButton.disabled = true;
+
+  try {
+    const response = await fetch("https://mute-lake-0717.tortugalt48.workers.dev", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text })
+    });
+
+    if (!response.ok) throw new Error("Ошибка отправки");
+
+    $("order").innerHTML = `
+      <p style="font-size:20px;font-weight:bold;">
+        Спасибо за заказ! Мы получили вашу заявку. При необходимости свяжемся с вами для уточнения деталей
+      </p>
+    `;
+  } catch (error) {
+    err.hidden = false;
+    err.textContent = "Не удалось отправить заказ. Попробуйте ещё раз.";
+    if (submitButton) submitButton.disabled = false;
+  }
+};
+$("abv").onchange=()=>{cat="Все";[...$("cats").children].forEach(e=>e.className="");show()};
+show();draw();
+$("more").onclick=()=>{full=!full;show();if(!full)$("catalog").scrollIntoView()};
+</script>
+</body>
+</html>
