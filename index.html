@@ -744,7 +744,11 @@ $("order").onsubmit = async e => {
     if (!response.ok) throw new Error("Ошибка отправки");
 
     $("order").innerHTML = `
-      <p style="font-size:20px;font-weight:bold;">
+      <p .hero {
+  background:
+    linear-gradient(90deg, rgba(10,9,7,.75), rgba(10,9,7,.35)),
+    url("./foto/more.jpg") center/cover no-repeat !important;
+} style="font-size:20px;font-weight:bold;">
         Спасибо за заказ! Мы получили вашу заявку. При необходимости свяжемся с вами для уточнения деталей
       </p>
     `;
