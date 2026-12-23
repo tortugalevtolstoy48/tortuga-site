@@ -886,5 +886,57 @@ $("order").onsubmit = e => {
 };
 draw();
 </script>
+  <style>
+#snowfall {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99999;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -20px;
+  color: #fff;
+  text-shadow: 0 0 5px #fff, 0 0 12px #bdeaff;
+  animation: snow-fall linear infinite;
+  user-select: none;
+}
+
+@keyframes snow-fall {
+  0% {
+    transform: translateY(-20px) translateX(0) rotate(0deg);
+  }
+  100% {
+    transform: translateY(110vh) translateX(60px) rotate(360deg);
+  }
+}
+</style>
+
+<div id="snowfall"></div>
+
+<script>
+(function () {
+  const container = document.getElementById('snowfall');
+  if (!container) return;
+
+  const count = window.innerWidth < 600 ? 35 : 80;
+
+  for (let i = 0; i < count; i++) {
+    const flake = document.createElement('span');
+    flake.className = 'snowflake';
+    flake.textContent = '❄';
+
+    flake.style.left = Math.random() * 100 + 'vw';
+    flake.style.fontSize = (8 + Math.random() * 14) + 'px';
+    flake.style.opacity = 0.3 + Math.random() * 0.7;
+    flake.style.animationDuration = (7 + Math.random() * 13) + 's';
+    flake.style.animationDelay = (-Math.random() * 20) + 's';
+
+    container.appendChild(flake);
+  }
+})();
+</script>
 </body>
 </html>
