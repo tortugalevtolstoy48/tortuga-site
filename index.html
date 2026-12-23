@@ -762,5 +762,112 @@ $("abv").onchange=()=>{cat="Все";[...$("cats").children].forEach(e=>e.classNa
 show();draw();
 $("more").onclick=()=>{full=!full;show();if(!full)$("catalog").scrollIntoView()};
 </script>
+  <script>
+// Автоматический расчёт доставки
+const DADATA_TOKEN = "da338e82dcb20375b737b1507e7c767f4789dd97";
+
+Object.assign(ZONES.town, { fee: 150, free: 1000 });
+Object.assign(ZONES.district, { fee: 400, free: 1700 });
+
+const addrInput = $("addr");
+const radios = $("zoneBox").querySelector(".seg");
+radios.hidden = true; // клиент больше не выбирает зону сам
+addrInput.placeholder = "Населённый пункт, улица, дом";
+addrInput.autocomplete = "off";
+addrInput.insertAdjacentHTML("afterend",
+  '<div id="hints"></div><p class="hint" id="zoneInfo"></p><p class="hint">Подсказки DaData</p>');
+document.querySelector("#order .submit").type = "submit"; // защита от двойного заказа
+
+let zoneState = ""; // "" не выбран, "ok" определён, "manual" проверить не удалось
+let timer;
+
+function setZone(zone, state) {
+  zoneState = state;
+  document.querySelector(`#order input[name=zone][value=${zone}]`).checked = true;
+  draw();
+}
+
+const baseTotals = totals;
+totals = function () {
+  baseTotals();
+  if (val("method") != "delivery" || !lines.length || zoneState) return;
+  totalText = `К оплате: ${sum} ₽ + доставка`;
+  $("sums").innerHTML = `<p>Товары: ${sum} ₽</p><p>Доставка: укажите адрес</p><h3>${totalText}</h3>`;
+};
+
+function manual() {
+  $("zoneInfo").textContent = "Адрес не удалось проверить. Посчитали по тарифу района, уточним по телефону.";
+  setZone("district", "manual");
+}
+
+addrInput.addEventListener("input", () => {
+  zoneState = "";
+  $("hints").replaceChildren();
+  $("zoneInfo").textContent = "";
+  draw();
+  clearTimeout(timer);
+  timer = setTimeout(search, 400);
+});
+
+async function search() {
+  const query = addrInput.value.trim();
+  if (query.length < 3) return;
+  try {
+    const res = await fetch("https://suggestions.dadata.ru/suggestions/api/4_1/rs/suggest/address", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "Authorization": "Token " + DADATA_TOKEN
+      },
+      body: JSON.stringify({ query, count: 5, locations: [{ region: "Липецкая", area: "Лев-Толстовский" }] })
+    });
+    if (!res.ok) throw new Error(res.status);
+    const { suggestions } = await res.json();
+    if (query !== addrInput.value.trim()) return;
+    if (!suggestions.length) return manual();
+    $("hints").replaceChildren(...suggestions.map(s => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = s.value;
+      b.style.cssText = "display:block;width:100%;text-align:left;margin-top:4px";
+      b.onclick = () => choose(s);
+      return b;
+    }));
+  } catch (e) {
+    if (query === addrInput.value.trim()) manual();
+  }
+}
+
+function choose(s) {
+  const d = s.data;
+  addrInput.value = s.value;
+  $("hints").replaceChildren();
+  if (!d.house) {
+    addrInput.value += ", ";
+    addrInput.focus();
+    $("zoneInfo").textContent = "Допишите номер дома и выберите адрес из списка";
+    return;
+  }
+  const town = d.settlement === "Лев Толстой" || d.city === "Лев Толстой";
+  $("zoneInfo").textContent = town ? "Адрес в посёлке" : "Адрес в районе";
+  setZone(town ? "town" : "district", "ok");
+}
+
+const baseSubmit = $("order").onsubmit;
+$("order").onsubmit = e => {
+  const address = addrInput.value;
+  if (val("method") == "delivery" && address.trim() && !zoneState) {
+    e.preventDefault();
+    $("err").hidden = false;
+    $("err").textContent = "Выберите адрес из списка подсказок";
+    return;
+  }
+  if (val("method") == "delivery" && zoneState == "manual") addrInput.value = address + " (АДРЕС И ЗОНУ УТОЧНИТЬ)";
+  baseSubmit(e);
+  addrInput.value = address;
+};
+draw();
+</script>
 </body>
 </html>
