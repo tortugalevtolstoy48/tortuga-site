@@ -500,6 +500,20 @@ button:hover,button.on,#open{background:var(--gold);color:#15110b}
 #order input::placeholder{color:var(--muted)}#order .pick{padding:10px;border:1px dashed var(--gold);color:var(--cream);line-height:1.6}
 #order .hint{color:var(--muted);font-size:11px;line-height:1.6;margin-top:8px}#order .submit{width:100%;margin-top:12px;padding:14px;background:var(--gold);color:#15110b;font-weight:800}#order [hidden]{display:none}
 #sums p{line-height:1.7}#sums .note{color:var(--muted);font-size:11px}#sums h3{margin:8px 0 0;color:var(--gold-light)}
+#cart{line-height:1.5}
+#items::before{content:"Ваш заказ";display:block;font:700 24px 'Cormorant Garamond',serif;color:var(--gold-light);margin-bottom:6px}
+#items .item{display:grid;grid-template-columns:1fr auto 64px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(198,155,85,.25)}
+#items .item b{text-align:right;color:var(--gold-light)}
+#items .qty{display:flex;gap:6px}
+#cart .qty button{width:32px;height:32px;padding:0;font-size:16px}
+#sums{margin-top:14px;padding:12px 14px;background:var(--black);border:1px solid rgba(198,155,85,.4)}
+#sums h3{margin-top:8px;padding-top:8px;border-top:1px solid rgba(198,155,85,.3)}
+#cart>.hint{margin:10px 0;color:var(--muted);font-size:11px;line-height:1.6}
+#cart>button{display:block;margin-left:auto;border:0;background:none;color:var(--muted);text-decoration:underline;padding:4px 0}
+#cart>button:hover{background:none;color:var(--gold-light)}
+#order{margin-top:14px;border-top:2px solid var(--gold)}
+#cart:has(#order>p:only-child)>:not(#order){display:none}
+#cart:has(#order>p:only-child) #order{margin:0;border:0}
 </style>
 </head>
 
@@ -689,8 +703,7 @@ function draw(){lines=[];sum=0;hasW=false;$("items").innerHTML=Object.entries(ca
 if(WEIGHT_100(x)){label=`${x.name}, ${n*100} г`;mid=" ";sum+=p*n;money=`${p*n} ₽`;line=`${x.name}, ${n*100} г = ${p*n} ₽`}
 else if(WP(x)){hasW=true;label=x.name;mid=` ${n} шт. `;money="по весу";line=`${x.name}, ${n} шт. (цена ${p} ₽ за 100 г, сумма по весу)`}
 else{label=`${x.name}${u==="1 шт."?"":` (${u})`}, ${n} шт.`;mid=" ";sum+=p*n;money=`${p*n} ₽`;line=`${x.name}, ${u} × ${n} = ${p*n} ₽`}
-lines.push(line);return `<p>${label} <button onclick="change(${id},-1)">−</button>${mid}<button onclick="change(${id},1)">+</button> ${money}</p>`}).join("")||"<p>Корзина пока пуста.</p>";
-const weightedGrams=Object.entries(cart).reduce((a,[id,n])=>a+(WEIGHT_100(P[id])?n*100:0),0);const pieces=Object.entries(cart).reduce((a,[id,n])=>a+(!WEIGHT_100(P[id])?n:0),0);const basketLabel=[pieces?`${pieces} шт.`:"",weightedGrams?`${weightedGrams} г`:""].filter(Boolean).join(" · ");$("open").textContent=`Корзина${basketLabel?` (${basketLabel})`:" (0)"}`;totals()}
+lines.push(line);return `<div class="item"><span>${label}</span><div class="qty"><button onclick="change(${id},-1)">−</button><button onclick="change(${id},1)">+</button></div><b>${money}</b></div>`}).join("")||"<p>Корзина пока пуста.</p>";const weightedGrams=Object.entries(cart).reduce((a,[id,n])=>a+(WEIGHT_100(P[id])?n*100:0),0);const pieces=Object.entries(cart).reduce((a,[id,n])=>a+(!WEIGHT_100(P[id])?n:0),0);const basketLabel=[pieces?`${pieces} шт.`:"",weightedGrams?`${weightedGrams} г`:""].filter(Boolean).join(" · ");$("open").textContent=`Корзина${basketLabel?` (${basketLabel})`:" (0)"}`;totals()}
 function totals(){const del=val("method")=="delivery",z=ZONES[val("zone")];
 $("pickBox").hidden=del;$("zoneBox").hidden=!del;
 fee=del&&lines.length?(sum>=z.free?0:z.fee):0;total=sum+fee;
