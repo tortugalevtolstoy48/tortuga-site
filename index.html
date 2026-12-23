@@ -607,6 +607,8 @@ button:hover,button.on,#open{background:var(--gold);color:#15110b}
 
 <button id="open">Корзина (0)</button>
 <aside id="cart" hidden><div id="items"></div><div id="sums"></div>
+  <p class="hint">Итоговая стоимость может измениться при получении заказа: весовой товар взвешивается, и его вес может быть чуть больше или меньше указанного.</p>
+<button type="button" onclick="clearCart()">Очистить корзину</button>
 <form id="order" novalidate>
 <div class="ck-title">Получение</div>
 <div class="seg two"><label><input type="radio" name="method" value="pickup" checked><span>Самовывоз</span></label><label><input type="radio" name="method" value="delivery"><span>Доставка</span></label></div>
@@ -664,10 +666,14 @@ g("Для мангала","Уголь древесный 3 кг|1 шт.|220;"+["
 // Фото: впишите сюда название товара и имя файла, например "Мойва":"moyva.jpg"
 const PHOTO={"AquaAlania Груша":"foto/grusha.jpg","AquaAlania Апельсин":"foto/apelsin.jpg","AquaAlania Фейхоа":"foto/feihoa.jpg"};
 // Товары, которые добавляются в корзину шагом по 100 г.
-const WEIGHT_100 = x =>
-  (x.c==="Сыр" && (x.name==="Сыр укроп-чеснок" || x.name.startsWith("Жареный сыр"))) ||
-  (x.c==="Орешки" && x.name.toLowerCase().includes("арахис")) ||
-  (x.c==="Гренки и чипсы" && x.name.startsWith("Гренки:"));
+P.forEach(x=>{
+  if(x.name.startsWith("Сухарики")){x.opts[0][0]="1 шт.";x.info="упаковка 40 г"}
+  if(x.name.startsWith("Coca-Cola")||x.name.startsWith("Добрый")){x.opts[0][0]="1 шт.";x.info="банка 0,33 л"}
+  if(x.name.startsWith("Семечки")) x.c="Семечки";
+  x.name=x.name.replace("Арахис в корочке","Арахис в хрустящей корочке");
+});
+const WEIGHT_100 = x => x.opts[0][0]==="100 г";
+function clearCart(){for(const id in cart)delete cart[id];draw()}
 
 const $=id=>document.getElementById(id),cart={};let cat="Все";
 const card=x=>`<article class="product${x.st?"":" out"}">${PHOTO[x.name]?`<div class="product-image"><img src="${PHOTO[x.name]}" alt="${x.name}"></div>`:""}<div class="product-info"><div class="product-type">${x.c}</div><h3>${x.name}</h3><p>${x.info}${x.abv?`. Крепость ${String(x.abv).replace(".",",")}%`:""}</p><div class="product-bottom"><span class="price">${x.opts[0][1]} ₽</span><span class="volume">${WEIGHT_100(x)?"за 100 г":x.c==="Рыба"||x.name==="Покровская коса"?`за ${x.opts[0][0]}`:`за ${x.opts[0][0]}`}${x.opts[1]?`<br>${x.opts[1][0]}: ${x.opts[1][1]} ₽`:""}</span></div>${!x.st?'<p class="only">Нет в наличии</p>':x.c==="Пиво"||x.c==="Энергетики"?'<p class="only">Только в магазине, 18+. Доставка не осуществляется</p>':x.store?'<p class="only">Только в магазине. Доставка не осуществляется</p>':`<button onclick="change(${x.id},1)">В корзину</button>`}</div></article>`;
@@ -675,14 +681,14 @@ const LIMIT=6;let full=false;
 function show(){const v=$("abv").value;const L=P.filter(x=>(cat=="Все"||x.c==cat)&&(v===""||(v=="0"?["Лимонады AquaAlania","Безалкогольные напитки","Энергетики"].includes(x.c):v=="4"?x.abv>0&&x.abv<=4:x.abv>4)));$("more").hidden=L.length<=LIMIT;$("more").textContent=full?"Свернуть каталог":`Открыть весь каталог (${L.length})`;L.sort((a,b)=>b.st-a.st);$("list").innerHTML=(full?L:L.slice(0,LIMIT)).map(card).join("")||"В этой категории таких напитков нет"}
 ["Все",...new Set(P.map(x=>x.c))].forEach(c=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>{cat=c;$("abv").value="";[...$("cats").children].forEach(e=>e.className=e==b?"on":"");show()};$("cats").append(b)});
 let lines=[],sum=0,hasW=false,fee=0,total=0,totalText="";
-const WP=x=>x.c==="Рыба"||x.name==="Покровская коса";
+const WP=x=>false;
 const ZONES={town:{name:"в пределах п. Лев Толстой",fee:150,free:1000},district:{name:"населённые пункты Лев-Толстовского района",fee:450,free:1750}};
 const val=n=>document.querySelector(`#order input[name=${n}]:checked`).value;
 function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<1)delete cart[id];draw()}
 function draw(){lines=[];sum=0;hasW=false;$("items").innerHTML=Object.entries(cart).map(([id,n])=>{const x=P[id],[u,p]=x.opts[0];let label,mid,money,line;
 if(WEIGHT_100(x)){label=`${x.name}, ${n*100} г`;mid=" ";sum+=p*n;money=`${p*n} ₽`;line=`${x.name}, ${n*100} г = ${p*n} ₽`}
 else if(WP(x)){hasW=true;label=x.name;mid=` ${n} шт. `;money="по весу";line=`${x.name}, ${n} шт. (цена ${p} ₽ за 100 г, сумма по весу)`}
-else{label=`${x.name} (${u})`;mid=` ${n} `;sum+=p*n;money=`${p*n} ₽`;line=`${x.name}, ${u} × ${n} = ${p*n} ₽`}
+else{label=`${x.name}${u==="1 шт."?"":` (${u})`}, ${n} шт.`;mid=" ";sum+=p*n;money=`${p*n} ₽`;line=`${x.name}, ${u} × ${n} = ${p*n} ₽`}
 lines.push(line);return `<p>${label} <button onclick="change(${id},-1)">−</button>${mid}<button onclick="change(${id},1)">+</button> ${money}</p>`}).join("")||"<p>Корзина пока пуста.</p>";
 const weightedGrams=Object.entries(cart).reduce((a,[id,n])=>a+(WEIGHT_100(P[id])?n*100:0),0);const pieces=Object.entries(cart).reduce((a,[id,n])=>a+(!WEIGHT_100(P[id])?n:0),0);const basketLabel=[pieces?`${pieces} шт.`:"",weightedGrams?`${weightedGrams} г`:""].filter(Boolean).join(" · ");$("open").textContent=`Корзина${basketLabel?` (${basketLabel})`:" (0)"}`;totals()}
 function totals(){const del=val("method")=="delivery",z=ZONES[val("zone")];
@@ -744,11 +750,7 @@ $("order").onsubmit = async e => {
     if (!response.ok) throw new Error("Ошибка отправки");
 
     $("order").innerHTML = `
-      <p .hero {
-  background:
-    linear-gradient(90deg, rgba(10,9,7,.75), rgba(10,9,7,.35)),
-    url("./foto/more.jpg") center/cover no-repeat !important;
-} style="font-size:20px;font-weight:bold;">
+     <p style="font-size:20px;font-weight:bold;">
         Спасибо за заказ! Мы получили вашу заявку. При необходимости свяжемся с вами для уточнения деталей
       </p>
     `;
