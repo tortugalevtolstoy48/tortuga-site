@@ -514,6 +514,17 @@ button:hover,button.on,#open{background:var(--gold);color:#15110b}
 #order{margin-top:14px;border-top:2px solid var(--gold)}
 #cart:has(#order>p:only-child)>:not(#order){display:none}
 #cart:has(#order>p:only-child) #order{margin:0;border:0}
+.news{padding:90px 0;text-align:center;background:linear-gradient(180deg,#11100d,#1d1710);border-bottom:1px solid rgba(198,155,85,.3)}
+.news-wrap{width:min(1200px,90%);margin:auto}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin-top:45px;text-align:left}
+.news article{padding:30px;background:#211a12;border:1px solid rgba(198,155,85,.35);line-height:1.8;font-size:14px;color:var(--muted)}
+.news article.pinned{border:2px solid var(--gold)}
+.news h3{font:700 28px/1.15 'Cormorant Garamond',serif;color:var(--gold-light);margin-bottom:14px}
+.news p+p{margin-top:12px}
+.news b{color:var(--cream)}
+.news a{color:var(--gold-light)}
+.news hr{border:0;height:1px;background:rgba(198,155,85,.35);margin:22px 0}
+@media(max-width:850px){.news-grid{grid-template-columns:1fr}}
 </style>
 </head>
 
@@ -527,6 +538,7 @@ button:hover,button.on,#open{background:var(--gold);color:#15110b}
     </a>
 
     <nav>
+        <a href="#news">Новости</a>
       <a href="#about">О нас</a>
       <a href="#contacts">Контакты</a>
       <a href="#contacts">Ежедневно с 12:00 до 21:00</a>
@@ -560,6 +572,36 @@ button:hover,button.on,#open{background:var(--gold);color:#15110b}
 
 <div class="divider"></div>
 
+<section class="news" id="news">
+  <div class="news-wrap">
+    <div class="section-label">Вести с борта</div>
+    <h2>Новости</h2>
+
+    <div class="news-grid">
+      <article class="pinned">
+        <div class="section-label">📌 Закреплено</div>
+        <h3>График работы</h3>
+        <p>Уважаемые покупатели! Обращаем ваше внимание, что магазин «Тортуга» временно, до дополнительного уведомления, работает по изменённому графику: <b>ежедневно с 12:00 до 21:00</b>.</p>
+      </article>
+
+      <article>
+        <div class="section-label">Последние новости</div>
+        <h3>29 декабря — выходной</h3>
+        <p>Уважаемые покупатели! Сообщаем, что <b>29 декабря магазин «Тортуга» не работает</b>. Приносим извинения за возможные неудобства.</p>
+        <hr>
+        <h3>Новогодние праздники</h3>
+        <p>Уважаемые покупатели! В новогодние праздники график работы остаётся без изменений: с 12:00 до 21:00. Исключение — 29 декабря.</p>
+      </article>
+
+      <article>
+        <div class="section-label">На связи</div>
+        <h3>Заказ по телефону</h3>
+        <p>Уважаемые покупатели! Если вам удобнее оформить заказ по телефону, позвоните нам: <a href="tel:+79205064974">+7 920 506-49-74</a>. Ознакомьтесь с наличием товаров на сайте и сообщите нужные позиции. По этому же номеру вы можете задать любые вопросы.</p>
+        <p>Пиво и энергетические напитки продаются только в магазине лицам старше 18 лет и не доставляются.</p>
+      </article>
+    </div>
+  </div>
+</section>
 <section class="intro" id="about">
   <div class="container">
     <div class="section-label">Легенда Тортуги</div>
