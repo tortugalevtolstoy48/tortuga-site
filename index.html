@@ -689,7 +689,42 @@ P.forEach(x=>{
   x.name=x.name.replace("Арахис в корочке","Арахис в хрустящей корочке");
 });
 const WEIGHT_100 = x => x.opts[0][0]==="100 г";
-function clearCart(){for(const id in cart)delete cart[id];draw()}
+// === НАЛИЧИЕ ===
+B("Жигулёвское","светлое фильтрованное, плотность 12%",4.5,165,240,0);
+g("Рыба","Килька холодного копчения|100 г|82;Скумбрия, кусочки|100 г|110;Хребты радужной форели|100 г|90");
+const IN=[
+ "Мойва","Лещ","Щука","Щука-травянка","Вобла с икрой","Летунец с перцем","Камбала сушёная",
+ "Килька холодного копчения","Скумбрия, кусочки","Хребты радужной форели",
+ "Жареный сыр: классика","Жареный сыр: чеснок","Балыковый копчёный",
+ "Ухо свиное целое, классическое","Ушки премиум: паприка","Ушки премиум: горчица","Ушки премиум: чеснок","Ушки премиум: аджика",
+ "Арахис солёный","Семечки «Золотая семечка» с морской солью","Flash: оригинальный","AquaAlania Груша",
+ ...["баварские колбаски","тайский перец","ветчина с сыром","томаты и зелень","холодец с хреном","чеснок"].map(n=>"Гренки: "+n),
+ ...["маринованные огурчики","белые грибы со сметаной","шкварки"].map(n=>"Чипсы пшеничные: "+n),
+ ...["с солью","сыр","бекон"].map(n=>"«Хрустящий картофель»: "+n),
+ ...["краб","паприка","бекон"].map(n=>"Lay’s: "+n)
+];
+const CHECK=["Рыба","Сыр","Ушки","Арахис","Семечки","Гренки и чипсы","Энергетики","Лимонады AquaAlania"];
+const OUT=["Schwarzbier","Воронежское","Австрийское","Чешское","Венское","Ячменный рецепт","Щепа для копчения: яблоня"];
+const LEFT={"«Tony's Garret» Hard Lemon":1,"Балтика 1 Лёгкий лагер":11,"Добрый апельсин, ж/б":3,"Flash: оригинальный":2,"AquaAlania Груша":3,
+ "Ушки премиум: паприка":1,"Ушки премиум: горчица":1,"Ушки премиум: чеснок":1,"Ушки премиум: аджика":1,
+ "Семечки «Золотая семечка» с морской солью":1,"Леденец «Золотой петушок»":2};
+for(let i=P.length-1;i>=0;i--) if(P[i].name.startsWith("«Балыковый»")) P.splice(i,1);
+P.forEach((x,i)=>{
+ x.id=i;
+ if(x.c==="Пиво"&&!x.info.includes("плотность")) x.info=x.info.replace(/(\d+)%/,"плотность $1%");
+ if(x.name==="Балыковый копчёный") x.opts[0][1]=117;
+ if(CHECK.includes(x.c)&&!x.name.startsWith("Сухарики")) x.st=+IN.includes(x.name);
+ if(x.c==="Латяо") x.st=+!(x.name.endsWith("краба")||x.name.endsWith("барбекю"));
+ if(OUT.includes(x.name)||x.name.startsWith("Coca-Cola")) x.st=0;
+ if(LEFT[x.name]) x.info+=(x.info?", ":"")+"осталось "+LEFT[x.name]+" шт";
+});
+const change0=change;
+change=function(id,d){
+ const m=LEFT[P[id].name];
+ if(d>0&&m&&(cart[id]||0)>=m){alert("В наличии только "+m+" шт.");return}
+ change0(id,d);
+};
+  function clearCart(){for(const id in cart)delete cart[id];draw()}
 
 const $=id=>document.getElementById(id),cart={};let cat="Все";
 const card=x=>`<article class="product${x.st?"":" out"}">${PHOTO[x.name]?`<div class="product-image"><img src="${PHOTO[x.name]}" alt="${x.name}"></div>`:""}<div class="product-info"><div class="product-type">${x.c}</div><h3>${x.name}</h3><p>${x.info}${x.abv?`. Крепость ${String(x.abv).replace(".",",")}%`:""}</p><div class="product-bottom"><span class="price">${x.opts[0][1]} ₽</span><span class="volume">${WEIGHT_100(x)?"за 100 г":x.c==="Рыба"||x.name==="Покровская коса"?`за ${x.opts[0][0]}`:`за ${x.opts[0][0]}`}${x.opts[1]?`<br>${x.opts[1][0]}: ${x.opts[1][1]} ₽`:""}</span></div>${!x.st?'<p class="only">Нет в наличии</p>':x.c==="Пиво"||x.c==="Энергетики"?'<p class="only">Только в магазине, 18+. Доставка не осуществляется</p>':x.store?'<p class="only">Только в магазине. Доставка не осуществляется</p>':`<button onclick="change(${x.id},1)">В корзину</button>`}</div></article>`;
